@@ -6,12 +6,31 @@ export const api = axios.create({
   timeout: 15000,
 });
 
-api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
+api.interceptors.request.use(
+  (config) => {
+    const token = useAuthStore.getState().token;
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const url = error?.config?.url || "";
+
+    const isLoginRequest = url.includes("/auth/login");
+
+    if (status === 401 && !isLoginRequest) {
+      useAuthStore.getState().logout();
+    }
+
+    return Promise.reject(error);
   }
-
-  return config;
-});
+);

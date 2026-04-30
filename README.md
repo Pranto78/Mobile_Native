@@ -1,79 +1,226 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+<div align="center">
 
-# Getting Started
+# 📱 Team Report Manager — Mobile App
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+> **React Native CLI · TypeScript · Zustand · Axios · Android**
 
-## Step 1: Start the Metro Server
+[![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
+[![Zustand](https://img.shields.io/badge/Zustand-433E38?style=for-the-badge&logo=react&logoColor=white)](https://github.com/pmndrs/zustand)
+[![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com)
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+</div>
 
-To start Metro, run the following command from the _root_ of your React Native project:
+---
 
-```bash
-# using npm
-npm start
+## 📋 Overview
 
-# OR using Yarn
-yarn start
+A React Native CLI mobile app that connects to the **Team Report Manager** backend API, delivering role-based task management, project tracking, AI task generation, and email reporting — all from your Android device.
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React Native CLI |
+| Language | TypeScript |
+| Navigation | React Navigation |
+| State Management | Zustand |
+| HTTP Client | Axios |
+| Target Platform | Android |
+
+---
+
+## ✨ Features
+
+- 🔐 **Login / logout** with JWT authentication via Zustand store
+- 📊 **Role-based dashboard** with stats, visual cards & quick actions
+- 👥 **User management** — create and view users by role
+- 📁 **Project list** and creation screen
+- ✅ **Task management** — create, update status, carry-over, and lock display
+- 📝 **Reports screen** — daily reports grouped by project or user
+- 💬 **WhatsApp copy** and native share support
+- 📧 **Email report sending** for Admin / Leader roles
+- 🤖 **AI bulk task generation** and writing improvement via Groq
+
+---
+
+## 🗂️ Project Structure
+
+```
+mobile/
+├── android/
+├── src/
+│   ├── api/
+│   │   └── client.ts
+│   ├── navigation/
+│   │   └── AppNavigator.tsx
+│   ├── screens/
+│   │   ├── ai/
+│   │   ├── auth/
+│   │   ├── dashboard/
+│   │   ├── projects/
+│   │   ├── reports/
+│   │   ├── tasks/
+│   │   └── users/
+│   └── store/
+│       └── auth.store.ts
+├── package.json
+└── README.md
 ```
 
-## Step 2: Start your Application
+---
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+## 🚀 Getting Started
 
-### For Android
-
-```bash
-# using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### For iOS
+### 1. Install Dependencies
 
 ```bash
-# using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+cd mobile
+npm install
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+### 2. Configure Backend URL
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+Open `src/api/client.ts` and set the correct base URL:
 
-## Step 3: Modifying your App
+```ts
+export const api = axios.create({
+  baseURL: "http://10.0.2.2:5000/api", // Android Emulator
+  timeout: 15000,
+});
+```
 
-Now that you have successfully run the app, let's modify it.
+| Environment | Base URL |
+|---|---|
+| 🖥️ Android Emulator | `http://10.0.2.2:5000/api` |
+| 📱 Real Android Device | `http://<your-local-ip>:5000/api` |
 
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+> ℹ️ For a real device, find your computer's local IP (e.g. `192.168.0.105`) and make sure the phone and computer share the same Wi-Fi network.
 
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+### 3. Start the Backend First
 
-## Congratulations! :tada:
+Ensure the backend is running at:
 
-You've successfully run and modified your React Native App. :partying_face:
+```
+http://localhost:5000
+```
 
-### Now what?
+### 4. Run on Android
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+```bash
+npx react-native run-android
+```
 
-# Troubleshooting
+---
 
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 📱 App Screens
 
-# Learn More
+### 🔑 Auth
+| Screen | Description |
+|---|---|
+| `LoginScreen` | Email/password login, stores JWT via Zustand |
 
-To learn more about React Native, take a look at the following resources:
+### 📊 Dashboard
+| Screen | Description |
+|---|---|
+| `DashboardScreen` | Role-based stats, task completion %, visual cards, quick actions |
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### 👥 Users
+| Screen | Description |
+|---|---|
+| `UsersScreen` | List users (scoped by role) |
+| `CreateUserScreen` | Admin-only user creation |
+
+### 📁 Projects
+| Screen | Description |
+|---|---|
+| `ProjectsScreen` | View all or assigned projects |
+| `CreateProjectScreen` | Admin / Leader project creation |
+
+### ✅ Tasks
+| Screen | Description |
+|---|---|
+| `TasksScreen` | Task list with status, timer state, carry-over & lock display |
+| `CreateTaskScreen` | Create tasks (scoped by role) |
+
+### 📝 Reports
+| Screen | Description |
+|---|---|
+| `ReportsScreen` | Daily reports, group by project/user, WhatsApp copy, share, email send |
+
+### 🤖 AI
+| Screen | Description |
+|---|---|
+| `AIGenerateTasksScreen` | Bulk AI task generation — select and save tasks |
+
+---
+
+## 🛡️ Role-Based UI
+
+| Screen / Feature | 👑 Admin | 🏆 Leader | 👤 Member |
+|---|:---:|:---:|:---:|
+| Dashboard | ✅ | ✅ | ✅ |
+| Users | ✅ | Assigned members | ❌ |
+| Create User | ✅ | ❌ | ❌ |
+| Projects | ✅ | ✅ | Assigned only |
+| Create Project | ✅ | ✅ | ❌ |
+| Tasks | ✅ | ✅ | Own tasks |
+| Create Task | ✅ | ✅ | Self only |
+| AI Task Generator | ✅ | ✅ | ❌ |
+| Reports | ✅ | ✅ | Own report |
+| Send Email Report | ✅ | ✅ | ❌ |
+
+---
+
+
+## 📦 Build
+
+### Debug APK
+
+```bash
+cd mobile
+npx react-native run-android
+```
+
+### Release APK
+
+```bash
+cd mobile/android
+
+# Clean previous build
+gradlew clean
+
+# Build release
+gradlew assembleRelease
+```
+
+Output APK path:
+
+```
+mobile/android/app/build/outputs/apk/release/app-release.apk
+```
+
+---
+
+## 📡 Real Device Notes
+
+1. Connect your Android phone and computer to the **same Wi-Fi network**
+2. Find your computer's local IP address
+3. Update `src/api/client.ts`:
+
+```ts
+baseURL: "http://192.168.x.x:5000/api"
+```
+
+4. Enable **USB Debugging** on your device or run wirelessly via `adb`
+
+---
+
+<div align="center">
+
+Built for teams that move fast. 🚀
+
+</div>
