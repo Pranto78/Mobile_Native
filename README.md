@@ -12,6 +12,19 @@
 
 </div>
 
+## 🧪 Demo Credentials
+ 
+ 
+| Role | Email | Password |
+|---|---|---|
+| 👑 Admin | `admin@example.com` | `password123` |
+| 🏆 Leader | `leader@example.com` | `password123` |
+| 👤 Member | `member@example.com` | `password123` |
+ 
+---
+
+APK LINK: https://drive.google.com/file/d/1FtXweIPJgrg0kg6oJTko0rK4WUJC0vJt/view?usp=sharing
+
 ---
 
 ## 📋 Overview
